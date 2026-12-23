@@ -1,0 +1,25 @@
+#include <stdio.h>
+
+int global_count = 10;          
+
+int main()
+{
+    int student_age = 18;       
+    float _height = 5.9;
+    char grade = 'A';
+    const float PI = 3.14;      
+
+    printf("Age = %d\n", student_age);
+    printf("Height = %.1f\n", _height);
+    printf("Grade = %c\n", grade);
+    printf("PI = %.2f\n", PI);
+    printf("Global = %d\n", global_count);
+
+    {
+        int student_age = 25;   
+        printf("Inner block age = %d\n", student_age);
+    }
+    printf("Outer block age = %d\n", student_age);
+    return 0;
+}
+

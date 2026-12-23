@@ -1,0 +1,36 @@
+#include <stdio.h>
+
+int main()
+{
+    int arr[10], n, i, j, count, already, found = 0;
+
+    printf("Enter number of elements (max 10): ");
+    scanf("%d", &n);
+    printf("Enter %d elements: ", n);
+    for (i = 0; i < n; i++)
+        scanf("%d", &arr[i]);
+
+    printf("Duplicate elements: ");
+    for (i = 0; i < n; i++)
+    {
+        count = 0;
+        already = 0;
+        for (j = 0; j < n; j++)
+            if (arr[i] == arr[j])
+                count++;
+        for (j = 0; j < i; j++)
+            if (arr[j] == arr[i])
+                already = 1;
+
+        if (count > 1 && already == 0)
+        {
+            printf("%d ", arr[i]);
+            found = 1;
+        }
+    }
+    if (found == 0)
+        printf("None");
+    printf("\n");
+    return 0;
+}
+
